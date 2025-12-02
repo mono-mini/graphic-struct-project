@@ -1,0 +1,15 @@
+# ninja log v6
+23	94	7863205498629719	CMakeFiles/clean.additional	baedbe210acaa455
+96	132	7863205499369717	clean	577b940aee94fbd7
+34	1893	7863205519289639	4_autogen/timestamp	d6fac4b0574aa1d7
+34	1893	7863205519289639	4_autogen/mocs_compilation.cpp	d6fac4b0574aa1d7
+34	1893	7863205519289639	Z:/4/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/4_autogen/timestamp	d6fac4b0574aa1d7
+34	1893	7863205519289639	Z:/4/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/4_autogen/mocs_compilation.cpp	d6fac4b0574aa1d7
+1992	2211	7863205524079620	4_autogen/T24IUX3VL4/qrc_img.cpp	21e9cc97b15fc3a0
+1992	2211	7863205524079620	Z:/4/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/4_autogen/T24IUX3VL4/qrc_img.cpp	21e9cc97b15fc3a0
+2212	9960	7863205524429619	CMakeFiles/4.dir/4_autogen/mocs_compilation.cpp.obj	42d4e5c25f36f440
+2226	10119	7863205524569618	CMakeFiles/4.dir/main.cpp.obj	8d87ab9ad152bb7f
+10122	10537	7863205603539309	CMakeFiles/4.dir/4_autogen/T24IUX3VL4/qrc_img.cpp.obj	946d9cdbaedba596
+2241	12362	7863205524719617	CMakeFiles/4.dir/mainwindow.cpp.obj	b1c0693d4bca81
+9964	16369	7863205601939315	CMakeFiles/4.dir/mp.cpp.obj	7b6d2fd73b123292
+16371	17222	7863205666019065	4.exe	2cb46c3ca6269cc8

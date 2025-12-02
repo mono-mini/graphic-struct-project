@@ -42,6 +42,7 @@ else()
     else()
         add_executable(4
             ${PROJECT_SOURCES}
+            img/img.qrc
         )
     endif()
 endif()

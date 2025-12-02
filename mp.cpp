@@ -1,16 +1,31 @@
 #include "mp.h"
 #include <QDir>
 #include <QMessageBox>
+#include <QTextStream>
+#include <QCoreApplication>
 
-void progfn(QString path, MainWindow *this2)
+void progfn(QString path, MainWindow *this2, int ci, QString name)
 {
-    QDir().mkdir(path + "/src");
-    QDir().mkdir(path + "/includes");
-    QDir().mkdir(path + "/build");
+    if (name == "")
+    {
+        QMessageBox::about(this2, "error", "error name is empty");
+        return;
+    }
+    if (path == "")
+    {
+        QMessageBox::about(this2, "error", "error path is empty");
+        return;
+    }
+
+    QString full_path = path + "/" + name;
+    QDir().mkdir(full_path);
+    QDir().mkdir(full_path + "/src");
+    QDir().mkdir(full_path + "/includes");
+    QDir().mkdir(full_path + "/build");
 
     QTextStream out(stdout);
 
-    QFile main(path + "/src/main.cpp");
+    QFile main(full_path + "/src/main.cpp");
     if (main.open(QIODevice::WriteOnly))
     {
         QTextStream out(&main);
@@ -24,32 +39,76 @@ void progfn(QString path, MainWindow *this2)
         QMessageBox::about(this2, "error", "error open main.cpp file");
         return;
     }
-
-
-    QFile make(path + "/makefile");
-    if (make.open(QIODevice::WriteOnly))
+    if (ci == 1)
     {
-        QTextStream out(&make);
+        QString cmake_code_text;
+        QFile code_make(":/mcm/make_code");
+        if (code_make.open(QIODevice::ReadOnly))
+        {
+            QTextStream in(&code_make);
+            cmake_code_text = in.readAll();
+        }
+        else
+        {
+            QMessageBox::about(this2, "error", "error open data");
+            return;
+        }
 
-        out << "all:\n"
-            << "\tg++ -o build/main src/main.cpp";
+        QFile make(full_path + "/MakeFile");
+        if (make.open(QIODevice::WriteOnly))
+        {
+            QTextStream out(&make);
+
+            out << cmake_code_text;
+        }
+        else
+        {
+            QMessageBox::about(this2, "error", "error open MakeFile file");
+            return;
+        }
     }
-    else
+    else if (ci == 0)
     {
-        QMessageBox::about(this2, "error", "error open make file");
-        return;
+        QString myPath = QCoreApplication::applicationDirPath();
+        QString make_code_text;
+        QFile code_make(":/mcm/cmake_code");
+        if (code_make.open(QIODevice::ReadOnly))
+        {
+            QTextStream in(&code_make);
+            make_code_text = in.readAll();
+        }
+        else
+        {
+            QMessageBox::about(this2, "error", "error open data");
+            return;
+        }
+
+        QFile make(full_path + "/CMakeLists.txt");
+        if (make.open(QIODevice::WriteOnly))
+        {
+            QTextStream out(&make);
+
+            out << make_code_text;
+        }
+        else
+        {
+            QMessageBox::about(this2, "error", "error open cmake file");
+            return;
+        }
     }
 }
 
 void modulfn(QString path, QString name, MainWindow *this2)
 {
-    QDir().mkdir(path + "/src");
-    QDir().mkdir(path + "/includes");
-    QDir().mkdir(path + "/build");
+    QString full_path = path + "/" + name;
+    QDir().mkdir(full_path);
+    QDir().mkdir(full_path + "/src");
+    QDir().mkdir(full_path + "/includes");
+    QDir().mkdir(full_path + "/build");
 
     QTextStream out(stdout);
 
-    QFile main(path + "/src/" + name + ".cpp");
+    QFile main(full_path + "/src/" + name + ".cpp");
     if (main.open(QIODevice::WriteOnly))
     {
         QTextStream out(&main);
@@ -64,7 +123,7 @@ void modulfn(QString path, QString name, MainWindow *this2)
         return;
     }
 
-    QFile mainh(path + "/includes/" + name + ".h");
+    QFile mainh(full_path + "/includes/" + name + ".h");
     if (mainh.open(QIODevice::WriteOnly))
     {
         QTextStream out(&mainh);
@@ -77,21 +136,6 @@ void modulfn(QString path, QString name, MainWindow *this2)
     else
     {
         QMessageBox::about(this2, "error", "error open main.cpp file");
-        return;
-    }
-
-
-    QFile make(path + "/makefile");
-    if (make.open(QIODevice::WriteOnly))
-    {
-        QTextStream out(&make);
-
-        out << "all:\n"
-            << "\tg++ -o build/main src/main.cpp";
-    }
-    else
-    {
-        QMessageBox::about(this2, "error", "error open make file");
         return;
     }
 }

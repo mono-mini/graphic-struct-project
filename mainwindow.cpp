@@ -1,19 +1,15 @@
 #include "mainwindow.h"
-#include "./ui_mainwindow.h"
-#include <QDir>
-#include<QMessageBox>
-#include <QVBoxLayout>
-#include <QGroupBox>
-#include <QTextStream>
-#include <QFile>
-#include <QFileDialog>
+#include "ui_mainwindow.h"
 #include "mp.h"
+#include <QFileDialog>
+#include <QStyleFactory>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    QPixmap pix(":/img/img/1666644309_16-7fon-club-p-volk-vid-sboku-23-3946260352.png");
 }
 
 MainWindow::~MainWindow()
@@ -23,44 +19,26 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_create_clicked()
 {
-    QString path = ui->path->toPlainText();
-    if (path != "")
+    if (ui->module->isChecked())
     {
-        QDir().mkdir(path);
+        modulfn(ui->path->text(), ui->name->text(), this);
     }
     else
     {
-        QMessageBox::about(this, "error", "error path");
-        return;
+        int i = ui->build_system->currentIndex();
+        progfn(ui->path->text(), this, i, ui->name->text());
     }
-    QString name = ui->name->toPlainText();
-    QString path2 = path + "/" + name;
-    if (name != "")
-    {
-        QDir().mkdir(path2);
-    }
-    else
-    {
-        QMessageBox::about(this, "error", "error name");
-        return;
-    }
-    bool isModul = ui->modul->isChecked();
-    if (isModul == false)
-    {
-        progfn(path2, this);
-    }
-    else
-    {
-        modulfn(path2, name, this);
-    }
-    QMessageBox::about(this, "completed", "the project has\nbeen created");
-    return;
 }
+
 
 void MainWindow::on_review_clicked()
 {
-    QString dir = QFileDialog::getExistingDirectory(this, "open directory", "~", QFileDialog::ShowDirsOnly);
-    QFileInfo fileInfo(dir);
-    ui->path->setText(fileInfo.path() + "/" + fileInfo.fileName());
+    QString folderPath = QFileDialog::getExistingDirectory(
+        this,
+        "Выберите папку",
+        ".",
+        QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks
+        );
+    ui->path->setText(folderPath);
 }
 

@@ -1,0 +1,43 @@
+# Компилятор
+CXX = g++
+
+# Флаги компиляции
+CXXFLAGS = -Wall -Wextra -std=c++17 -O2
+
+# Пути к директориям
+SRC_DIR = src
+BUILD_DIR = build
+
+# Имя исполняемого файла
+TARGET = main
+
+# Список исходных файлов
+SOURCES = $(SRC_DIR)/main.cpp
+
+# Объектные файлы
+OBJECTS = $(SOURCES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/%.o)
+
+# Главная цель
+all: $(BUILD_DIR)/$(TARGET)
+
+# Линковка исполняемого файла
+$(BUILD_DIR)/$(TARGET): $(OBJECTS)
+	@mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+
+# Компиляция исходных файлов
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Очистка скомпилированных файлов
+clean:
+	rm -rf $(BUILD_DIR)
+
+# Запуск программы
+run: $(BUILD_DIR)/$(TARGET)
+	./$(BUILD_DIR)/$(TARGET)
+
+# Фиктивные цели
+.PHONY: all clean run
+

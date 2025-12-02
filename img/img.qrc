@@ -2,4 +2,8 @@
     <qresource prefix="/img">
         <file>create project.png</file>
     </qresource>
+    <qresource prefix="/mcm">
+        <file>make_code</file>
+        <file>cmake_code</file>
+    </qresource>
 </RCC>
